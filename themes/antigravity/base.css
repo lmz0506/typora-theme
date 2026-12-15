@@ -1,0 +1,1476 @@
+/* ==========================================================================
+   Antigravity Theme Base for Typora (Light & Dark)
+   1:1 复刻 Antigravity Desktop 2.0 内置 Markdown / Artifact 文档渲染样式
+   兼容 Typora 0.9.41 及 Typora 1.x (含侧栏收起、CodeMirror 与 5 色 Alerts)
+   ========================================================================== */
+
+:root {
+    --antigravity-enabled: 1;
+
+    /* 字体栈：现代无衬线正文 + 等宽代码 */
+    --ag-font-sans: "Inter", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --ag-font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "Consolas", "SFMono-Regular", "Microsoft YaHei UI", monospace;
+
+    /* 默认浅色变量（由 antigravity-light.css / antigravity-dark.css 覆写） */
+    --ag-canvas: #f5f6f8;
+    --ag-bg: #ffffff;
+    --ag-paper-border: rgba(15, 23, 42, 0.045);
+    --ag-paper-shadow: 0 2px 16px rgba(15, 23, 42, 0.045);
+    --ag-sidebar: #f7f8fa;
+    --ag-sidebar-hover: #eceef2;
+    --ag-sidebar-active: #e4e7ee;
+    --ag-surface: #f8f9fb;
+    --ag-panel: #ffffff;
+    --ag-fg: #1f1f1f;
+    --ag-heading: #111114;
+    --ag-muted: #5f6368;
+    --ag-muted-strong: #45474d;
+    --ag-border: #e5e7ed;
+    --ag-border-strong: #cfd3dc;
+    --ag-quote-bar: #cbd0da;
+    --ag-quote-bg: rgba(15, 23, 42, 0.028);
+    --ag-quote-fg: #3b3e46;
+    --ag-marker: #3b3e46;
+    --ag-link: #1a73e8;
+    --ag-link-hover: #1557b0;
+    --ag-selection: rgba(26, 115, 232, 0.16);
+
+    /* 行内代码（无硬边框胶囊） */
+    --ag-inline-code-bg: #eff2f6;
+    --ag-inline-code-fg: #2c5282;
+
+    /* 代码块卡片 */
+    --ag-code-bg: #f8f9fb;
+    --ag-code-header-bg: #f1f3f7;
+    --ag-code-border: #e4e6ec;
+    --ag-code-lang: #6b7280;
+    --ag-code-fg: #24292f;
+    --ag-code-gutter-bg: #f4f6f9;
+
+    /* 代码语法高亮 */
+    --ag-syn-comment: #6a737d;
+    --ag-syn-keyword: #0550ae;
+    --ag-syn-string: #116329;
+    --ag-syn-def: #953800;
+    --ag-syn-property: #cf222e;
+    --ag-syn-number: #8250df;
+    --ag-syn-operator: #0550ae;
+    --ag-syn-punctuation: #57606a;
+
+    /* 表格 */
+    --ag-table-head-bg: #f4f6f9;
+    --ag-table-row-alt: #fafbfd;
+    --ag-table-border: #e3e6ed;
+
+    /* GitHub Alerts 五色与极淡微润背景 */
+    --ag-alert-note: #0969da;
+    --ag-alert-note-bg: rgba(9, 105, 218, 0.055);
+    --ag-alert-tip: #1f883d;
+    --ag-alert-tip-bg: rgba(31, 136, 61, 0.055);
+    --ag-alert-important: #8250df;
+    --ag-alert-important-bg: rgba(130, 80, 223, 0.055);
+    --ag-alert-warning: #9a6700;
+    --ag-alert-warning-bg: rgba(154, 103, 0, 0.065);
+    --ag-alert-caution: #cf222e;
+    --ag-alert-caution-bg: rgba(207, 34, 46, 0.055);
+
+    /* 滚动条 */
+    --ag-scrollbar: #cdd1da;
+    --ag-scrollbar-hover: #a6abb8;
+
+    /* Typora 原生系统变量映射 */
+    --bg-color: var(--ag-canvas);
+    --text-color: var(--ag-fg);
+    --side-bar-bg-color: var(--ag-sidebar);
+    --control-text-color: var(--ag-muted);
+    --control-text-hover-color: var(--ag-heading);
+    --active-file-bg-color: var(--ag-sidebar-active);
+    --active-file-text-color: var(--ag-heading);
+    --active-file-border-color: var(--ag-link);
+    --item-hover-bg-color: var(--ag-sidebar-hover);
+    --item-hover-text-color: var(--ag-heading);
+    --select-text-bg-color: var(--ag-selection);
+    --select-text-font-color: var(--ag-heading);
+    --window-border: 1px solid var(--ag-border);
+    --rawblock-edit-panel-bd: var(--ag-code-bg);
+    --search-select-bg-color: var(--ag-link);
+    --search-select-text-color: #ffffff;
+    --monospace: var(--ag-font-mono);
+    --sidebar-width: 260px;
+}
+
+/* ==========================================================================
+   基础画布与正文容器
+   ========================================================================== */
+
+html {
+    font-size: 15.5px;
+    background-color: var(--ag-canvas);
+    color: var(--ag-fg);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--ag-canvas);
+    color: var(--ag-fg);
+    font-family: var(--ag-font-sans);
+    font-size: 15.5px;
+    line-height: 1.78;
+    letter-spacing: 0.012em;
+    word-wrap: break-word;
+}
+
+content {
+    background-color: var(--ag-canvas);
+}
+
+/* 柔和自然微悬浮正文面：去掉生硬边框与宽沟，仅以极微色阶差 + 漫反射柔影呈现自然浮起感 */
+#write {
+    width: calc(100% - 28px);
+    max-width: none;
+    min-height: calc(100vh - 82px);
+    margin: 12px 14px 40px;
+    padding: 32px 42px 76px;
+    background-color: var(--ag-bg);
+    border: 1px solid var(--ag-paper-border);
+    border-radius: 10px;
+    box-shadow: var(--ag-paper-shadow);
+    color: var(--ag-fg);
+    font-family: var(--ag-font-sans);
+    font-size: 15.5px;
+    line-height: 1.78;
+    letter-spacing: 0.012em;
+    word-wrap: break-word;
+    box-sizing: border-box;
+}
+
+#write > *:first-child {
+    margin-top: 0 !important;
+}
+
+#write > *:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================================================
+   标题层级（H1 ~ H6：无下划线，精确复刻 Antigravity 字号阶梯与字重对比）
+   ========================================================================== */
+
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+    position: relative;
+    color: var(--ag-heading);
+    font-family: var(--ag-font-sans);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    border: 0;
+    padding: 0;
+    cursor: text;
+}
+
+#write h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.32;
+    margin: 30px 0 16px;
+}
+
+#write h2 {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.36;
+    margin: 28px 0 14px;
+}
+
+#write h3 {
+    font-size: 17.5px;
+    font-weight: 500;
+    line-height: 1.42;
+    margin: 22px 0 10px;
+}
+
+#write h4 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.48;
+    margin: 18px 0 8px;
+}
+
+#write h5 {
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.52;
+    margin: 16px 0 6px;
+}
+
+#write h6 {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.52;
+    margin: 14px 0 6px;
+    color: var(--ag-muted-strong);
+}
+
+#write h1 code,
+#write h2 code,
+#write h3 code,
+#write h4 code,
+#write h5 code,
+#write h6 code {
+    font-size: 0.88em;
+}
+
+#write h1:hover a.anchor,
+#write h2:hover a.anchor,
+#write h3:hover a.anchor,
+#write h4:hover a.anchor,
+#write h5:hover a.anchor,
+#write h6:hover a.anchor {
+    text-decoration: none;
+}
+
+/* 禁用全局 base.user.css 注入的正文与大纲自动标题序号 */
+html body #write h1::before,
+html body #write h2::before,
+html body #write h3::before,
+html body #write h4::before,
+html body #write h5::before,
+html body #write h6::before,
+html body #write > h3.md-focus::before,
+html body #write > h4.md-focus::before,
+html body #write > h5.md-focus::before,
+html body #write > h6.md-focus::before,
+html body h3.md-focus.md-heading::before,
+html body h4.md-focus.md-heading::before,
+html body h5.md-focus.md-heading::before,
+html body h6.md-focus.md-heading::before,
+html body .outline-h1 > .outline-item > .outline-label::before,
+html body .outline-h2 > .outline-item > .outline-label::before,
+html body .outline-h3 > .outline-item > .outline-label::before,
+html body .outline-h4 > .outline-item > .outline-label::before,
+html body .outline-h5 > .outline-item > .outline-label::before,
+html body .outline-h6 > .outline-item > .outline-label::before {
+    content: none !important;
+    counter-increment: none !important;
+    display: none !important;
+}
+
+/* ==========================================================================
+   段落、行内排版与超链接
+   ========================================================================== */
+
+#write p {
+    margin: 12px 0;
+    line-height: 1.78;
+    color: var(--ag-fg);
+}
+
+#write strong,
+#write b {
+    color: var(--ag-heading);
+    font-weight: 700;
+}
+
+#write em,
+#write i {
+    font-style: italic;
+}
+
+#write del,
+#write s {
+    color: var(--ag-muted);
+    text-decoration: line-through;
+}
+
+#write mark {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background-color: var(--ag-selection);
+    color: var(--ag-heading);
+}
+
+#write a,
+#write .md-def-url {
+    color: var(--ag-link);
+    text-decoration: underline;
+    text-decoration-color: var(--ag-link);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+#write a:hover {
+    color: var(--ag-link-hover);
+    text-decoration-color: var(--ag-link-hover);
+}
+
+/* ==========================================================================
+   分割线（极细克制单线）
+   ========================================================================== */
+
+#write hr {
+    height: 1px;
+    margin: 26px 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--ag-border);
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   列表与任务列表（1:1 复刻 Antigravity 全层级实心亮白圆点 + 舒展行距）
+   ========================================================================== */
+
+#write ul,
+#write ol {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+#write ul,
+#write ul ul,
+#write ul ul ul {
+    list-style-type: disc;
+}
+
+#write ul ul,
+#write ul ol,
+#write ol ul,
+#write ol ol {
+    margin: 6px 0 4px;
+    padding-left: 24px;
+}
+
+#write li {
+    margin: 7px 0;
+    line-height: 1.78;
+    color: var(--ag-fg);
+}
+
+#write li li {
+    margin: 4px 0;
+}
+
+#write li > p {
+    margin: 4px 0;
+}
+
+#write ul > li::marker,
+#write ol > li::marker {
+    color: var(--ag-marker);
+}
+
+/* 任务列表勾选框（兼容 Typora 0.9.41 绝对定位，与文字严格同行居中） */
+#write .task-list-item {
+    position: relative;
+    list-style-type: none;
+}
+
+#write .task-list-item > input {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    left: -1.65em;
+    top: 0.34em;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    border: 1.5px solid var(--ag-border-strong);
+    border-radius: 3.5px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#write .task-list-item > input:checked {
+    background-color: var(--ag-alert-note);
+    border-color: var(--ag-alert-note);
+}
+
+#write .task-list-item > input:checked::after {
+    content: "";
+    position: absolute;
+    left: 3.5px;
+    top: 0.5px;
+    width: 4px;
+    height: 8px;
+    border: solid #ffffff;
+    border-width: 0 1.8px 1.8px 0;
+    transform: rotate(42deg);
+}
+
+#write .task-list-done {
+    color: var(--ag-muted);
+}
+
+/* ==========================================================================
+   引用块（Blockquote）—— 3.5px 竖线 + 极淡微润背景 + 右侧柔和圆角
+   ========================================================================== */
+
+#write blockquote {
+    position: relative;
+    margin: 16px 0;
+    padding: 9px 16px;
+    color: var(--ag-quote-fg);
+    background-color: var(--ag-quote-bg);
+    border: 0;
+    border-left: 3.5px solid var(--ag-quote-bar);
+    border-radius: 0 8px 8px 0;
+}
+
+#write blockquote p {
+    color: var(--ag-quote-fg);
+    margin: 5px 0;
+}
+
+#write blockquote > :first-child {
+    margin-top: 0;
+}
+
+#write blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+#write blockquote blockquote {
+    margin: 10px 0 2px;
+    padding: 6px 14px;
+    background-color: transparent;
+    border-left: 3px solid var(--ag-quote-bar);
+    border-radius: 0;
+}
+
+/* ==========================================================================
+   GitHub Alerts（[!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION]）
+   3px 实色左竖条 + 极淡微润对应底色 + 柔和右圆角 + 亮阶彩色大写标题
+   ========================================================================== */
+
+#write blockquote[data-ag-alert],
+#write .md-alert {
+    margin: 18px 0;
+    padding: 10px 16px;
+    background-color: var(--ag-alert-note-bg);
+    border: 0;
+    border-left: 3px solid var(--ag-alert-note);
+    border-radius: 0 8px 8px 0;
+    color: var(--ag-fg);
+}
+
+#write blockquote[data-ag-alert] p,
+#write .md-alert > p {
+    color: var(--ag-fg);
+    margin: 4px 0;
+}
+
+#write blockquote[data-ag-alert] > :last-child,
+#write .md-alert > p:last-child {
+    margin-bottom: 0;
+}
+
+/* Typora 0.9.41: 顶部彩色大写标签（仅在增强脚本打标后出现） */
+#write blockquote[data-ag-alert]::before {
+    display: block;
+    margin: 0 0 5px 0;
+    font-family: var(--ag-font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+/* 非编辑态隐藏原始 [!NOTE] 标记行；光标进入该块时自动显现源码以便编辑 */
+#write blockquote[data-ag-alert]:not(.ag-alert-editing) [data-ag-alert-src="1"] {
+    display: none;
+}
+
+#write blockquote[data-ag-alert]:not(.ag-alert-editing) > p[data-ag-alert-firstline="1"]::first-line {
+    font-size: 0;
+    line-height: 0;
+    color: transparent;
+}
+
+#write blockquote[data-ag-alert="note"],
+#write .md-alert-note {
+    border-left-color: var(--ag-alert-note);
+    background-color: var(--ag-alert-note-bg);
+}
+#write blockquote[data-ag-alert="note"]::before {
+    content: "NOTE";
+    color: var(--ag-alert-note);
+}
+#write .md-alert-note .md-alert-text,
+#write .md-alert-text-note {
+    color: var(--ag-alert-note);
+}
+
+#write blockquote[data-ag-alert="tip"],
+#write .md-alert-tip {
+    border-left-color: var(--ag-alert-tip);
+    background-color: var(--ag-alert-tip-bg);
+}
+#write blockquote[data-ag-alert="tip"]::before {
+    content: "TIP";
+    color: var(--ag-alert-tip);
+}
+#write .md-alert-tip .md-alert-text,
+#write .md-alert-text-tip {
+    color: var(--ag-alert-tip);
+}
+
+#write blockquote[data-ag-alert="important"],
+#write .md-alert-important {
+    border-left-color: var(--ag-alert-important);
+    background-color: var(--ag-alert-important-bg);
+}
+#write blockquote[data-ag-alert="important"]::before {
+    content: "IMPORTANT";
+    color: var(--ag-alert-important);
+}
+#write .md-alert-important .md-alert-text,
+#write .md-alert-text-important {
+    color: var(--ag-alert-important);
+}
+
+#write blockquote[data-ag-alert="warning"],
+#write .md-alert-warning {
+    border-left-color: var(--ag-alert-warning);
+    background-color: var(--ag-alert-warning-bg);
+}
+#write blockquote[data-ag-alert="warning"]::before {
+    content: "WARNING";
+    color: var(--ag-alert-warning);
+}
+#write .md-alert-warning .md-alert-text,
+#write .md-alert-text-warning {
+    color: var(--ag-alert-warning);
+}
+
+#write blockquote[data-ag-alert="caution"],
+#write .md-alert-caution {
+    border-left-color: var(--ag-alert-caution);
+    background-color: var(--ag-alert-caution-bg);
+}
+#write blockquote[data-ag-alert="caution"]::before {
+    content: "CAUTION";
+    color: var(--ag-alert-caution);
+}
+#write .md-alert-caution .md-alert-text,
+#write .md-alert-text-caution {
+    color: var(--ag-alert-caution);
+}
+
+#write .md-alert-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 4px !important;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.35;
+}
+
+#write .md-alert-text svg {
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   表格（现代极简细边风格）
+   ========================================================================== */
+
+#write table {
+    display: table;
+    width: 100%;
+    margin: 18px 0 22px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    border: 1px solid var(--ag-table-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#write table thead th {
+    background-color: var(--ag-table-head-bg);
+    color: var(--ag-heading);
+    font-weight: 600;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--ag-table-border);
+    border-right: 1px solid var(--ag-table-border);
+    text-align: left;
+}
+
+#write table thead th:last-child {
+    border-right: 0;
+}
+
+#write table tbody td {
+    padding: 9px 14px;
+    color: var(--ag-fg);
+    background-color: var(--ag-bg);
+    border-bottom: 1px solid var(--ag-table-border);
+    border-right: 1px solid var(--ag-table-border);
+    vertical-align: top;
+}
+
+#write table tbody td:last-child {
+    border-right: 0;
+}
+
+#write table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#write table tbody tr:nth-child(2n) td {
+    background-color: var(--ag-table-row-alt);
+}
+
+.md-table-edit {
+    background-color: var(--ag-surface) !important;
+    border: 1px solid var(--ag-border) !important;
+    border-radius: 6px;
+    color: var(--ag-fg) !important;
+}
+
+/* ==========================================================================
+   行内代码（Inline Code）—— 1:1 复刻图 2 无硬框柔和圆角胶囊 + 淡钢蓝代码字
+   ========================================================================== */
+
+#write code,
+#write tt {
+    font-family: var(--ag-font-mono);
+    font-size: 0.88em;
+    color: var(--ag-inline-code-fg);
+    background-color: var(--ag-inline-code-bg);
+    border: 0;
+    border-radius: 5px;
+    padding: 2px 6px;
+    margin: 0 2px;
+    word-break: break-word;
+}
+
+#write pre code,
+#write .md-fences code {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+}
+
+/* ==========================================================================
+   代码块卡片与 CodeMirror 语法高亮（1:1 复刻 Antigravity 圆角卡片 + Header 语言栏）
+   ========================================================================== */
+
+#write .md-fences {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 18px 0 22px;
+    padding: 0;
+    border: 1px solid var(--ag-code-border);
+    border-radius: 8px;
+    background-color: var(--ag-code-bg);
+    color: var(--ag-code-fg);
+    box-shadow: none;
+    font-family: var(--ag-font-mono);
+    font-size: 13.5px;
+    line-height: 1.68;
+    letter-spacing: 0;
+    text-align: left;
+}
+
+#write .md-fences::before {
+    content: attr(lang);
+    display: block;
+    min-height: 34px;
+    box-sizing: border-box;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--ag-code-border);
+    border-radius: 7px 7px 0 0;
+    background-color: var(--ag-code-header-bg);
+    color: var(--ag-code-lang);
+    font-family: var(--ag-font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    text-transform: lowercase;
+}
+
+#write .md-fences[lang=""]::before,
+#write .md-fences:not([lang])::before {
+    content: "code";
+}
+
+#write .md-fences .CodeMirror,
+#write .md-fences .CodeMirror-code,
+#write .md-fences .CodeMirror-line,
+#write .md-fences pre,
+#write .md-fences code {
+    font-family: var(--ag-font-mono);
+    font-size: 13.5px;
+    line-height: 1.68;
+    letter-spacing: 0;
+    color: var(--ag-code-fg);
+}
+
+#write .md-fences .CodeMirror,
+.cm-s-inner.CodeMirror {
+    background-color: var(--ag-code-bg);
+    color: var(--ag-code-fg);
+    border-radius: 0 0 7px 7px;
+}
+
+#write .md-fences pre {
+    border: 0;
+    background: transparent;
+    padding: 0 14px;
+}
+
+#write .md-fences .CodeMirror-lines {
+    padding: 8px 0 10px;
+}
+
+#write .md-fences .CodeMirror-gutters {
+    background-color: var(--ag-code-gutter-bg);
+    border-right: 1px solid var(--ag-code-border);
+}
+
+#write .md-fences .CodeMirror-linenumber {
+    color: var(--ag-syn-comment);
+    font-family: var(--ag-font-mono);
+    font-size: 12px;
+}
+
+/* 兼容 Typora 0.9.41 CodeMirror 宽度计算 */
+#write .md-fences .CodeMirror,
+#write .md-fences .CodeMirror div,
+#write .md-fences .CodeMirror pre {
+    width: auto;
+}
+
+#write .md-fences .CodeMirror .CodeMirror-measure {
+    width: 100%;
+}
+
+#write .md-fences .CodeMirror:not(.CodeMirror-wrap) .CodeMirror-code pre {
+    width: -webkit-fit-content;
+    width: fit-content;
+}
+
+#write .md-fences .CodeMirror.CodeMirror-wrap {
+    top: 0;
+    margin-bottom: 0;
+}
+
+#write .CodeMirror-cursor {
+    border-left: 1.5px solid var(--ag-heading) !important;
+}
+
+#write .CodeMirror-selected,
+#write .CodeMirror-focused .CodeMirror-selected {
+    background: var(--ag-selection) !important;
+}
+
+/* CodeMirror 语法高亮 Token 映射（深色 1:1 对齐 Prism Okaidia；浅色镜像高对比） */
+.cm-s-inner .cm-comment {
+    color: var(--ag-syn-comment);
+    font-style: normal;
+}
+
+.cm-s-inner .cm-keyword,
+.cm-s-inner .cm-selector {
+    color: var(--ag-syn-keyword);
+}
+
+.cm-s-inner .cm-operator {
+    color: var(--ag-syn-operator);
+}
+
+.cm-s-inner .cm-string,
+.cm-s-inner .cm-string-2 {
+    color: var(--ag-syn-string);
+}
+
+.cm-s-inner .cm-def,
+.cm-s-inner .cm-builtin,
+.cm-s-inner .cm-meta,
+.cm-s-inner .cm-type,
+.cm-s-inner .cm-variable-3 {
+    color: var(--ag-syn-def);
+}
+
+.cm-s-inner .cm-string.cm-property,
+.cm-s-inner .cm-tag,
+.cm-s-inner .cm-attribute,
+.cm-s-inner .cm-qualifier,
+.cm-s-inner .cm-variable-2 {
+    color: var(--ag-syn-property);
+}
+
+.cm-s-inner .cm-number,
+.cm-s-inner .cm-atom {
+    color: var(--ag-syn-number);
+}
+
+.cm-s-inner .cm-property,
+.cm-s-inner .cm-variable,
+.cm-s-inner .cm-bracket {
+    color: var(--ag-code-fg);
+}
+
+.cm-s-inner .cm-link {
+    color: var(--ag-link);
+}
+
+.cm-s-inner .cm-error {
+    color: var(--ag-alert-caution);
+    text-decoration: underline;
+}
+
+/* 原生语言选择器收进 Header 右上角 */
+#write .md-fences > .code-tooltip {
+    width: auto;
+    min-width: 0;
+    max-width: 140px;
+    height: 24px;
+    left: auto;
+    right: 8px;
+    top: 5px;
+    bottom: auto;
+    margin: 0;
+    padding: 0;
+    float: none;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 4px;
+}
+
+#write .md-fences > .code-tooltip input.mode {
+    width: 108px;
+    min-width: 0;
+    max-width: 108px;
+    height: 22px;
+    box-sizing: border-box;
+    line-height: 20px;
+    padding: 0 7px;
+    margin: 0;
+    font-family: var(--ag-font-sans);
+    font-size: 11.5px;
+    text-align: left;
+    color: var(--ag-code-lang);
+    background-color: var(--ag-code-bg);
+    border: 1px solid var(--ag-code-border);
+    border-radius: 5px;
+}
+
+#write .md-fences > .code-tooltip input.mode:focus {
+    border-color: var(--ag-link);
+    color: var(--ag-heading);
+    outline: none;
+}
+
+#write .md-fences .md-fences-adv-panel,
+#write .md-lang {
+    background-color: var(--ag-code-bg);
+    color: var(--ag-code-lang);
+    border-color: var(--ag-code-border);
+}
+
+.code-tooltip,
+.code-tooltip-content {
+    background-color: var(--ag-surface);
+    color: var(--ag-fg);
+    border: 1px solid var(--ag-border);
+}
+
+/* Antigravity 代码块右上角极简复制按钮（由 enhance.js 挂载，正文之外） */
+#ag-code-copy {
+    position: fixed;
+    z-index: 45;
+    height: 22px;
+    padding: 0 8px;
+    border: 1px solid var(--ag-code-border);
+    border-radius: 5px;
+    background-color: var(--ag-code-bg);
+    color: var(--ag-code-lang);
+    font-family: var(--ag-font-sans);
+    font-size: 11.5px;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+#ag-code-copy[hidden] {
+    display: none;
+}
+
+#ag-code-copy:hover {
+    background-color: var(--ag-sidebar-active);
+    color: var(--ag-heading);
+    border-color: var(--ag-border-strong);
+}
+
+/* 左侧栏宽度拖拽手柄（由 enhance.js 挂载） */
+#ag-sidebar-resizer {
+    display: none;
+}
+
+.ag-layout-enabled.pin-outline:not(.typora-sourceview-on):not(.megamenu-opened) #ag-sidebar-resizer {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--sidebar-width) - 4px);
+    width: 8px;
+    z-index: 60;
+    cursor: col-resize;
+    background: transparent;
+}
+
+#ag-sidebar-resizer:hover,
+.ag-sidebar-resizing #ag-sidebar-resizer {
+    background: var(--ag-selection);
+    border-left: 1px solid var(--ag-link);
+}
+
+.ag-sidebar-resizing,
+.ag-sidebar-resizing * {
+    cursor: col-resize !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+}
+
+/* YAML Front Matter / Meta Block */
+#write pre.md-meta-block {
+    margin: 0 0 20px;
+    padding: 12px 14px;
+    color: var(--ag-muted);
+    background-color: var(--ag-code-bg);
+    border: 1px solid var(--ag-code-border);
+    border-radius: 8px;
+    font-family: var(--ag-font-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   图片、数学公式、脚注、TOC 与 HTML 预览块
+   ========================================================================== */
+
+#write img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+#write .md-diagram-panel {
+    border: 1px solid var(--ag-border);
+    border-radius: 8px;
+    background-color: var(--ag-surface);
+}
+
+#write .md-math-block,
+#write .MathJax_Display {
+    margin: 16px 0;
+    color: var(--ag-heading);
+}
+
+#write .md-rawblock-control:not(.md-rawblock-tooltip) {
+    background-color: var(--ag-code-bg);
+    border-radius: 6px;
+}
+
+#write .md-rawblock-tooltip {
+    background-color: var(--ag-surface);
+    color: var(--ag-muted);
+}
+
+#write .md-toc {
+    padding: 12px 16px;
+    background-color: var(--ag-surface);
+    border: 1px solid var(--ag-border);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+#write .md-toc-content {
+    padding-left: 0;
+}
+
+#write .md-footnote {
+    background-color: var(--ag-inline-code-bg);
+    color: var(--ag-inline-code-fg);
+    border-radius: 3px;
+    padding: 0 4px;
+}
+
+#write .footnotes {
+    font-size: 12.5px;
+    color: var(--ag-muted);
+}
+
+/* ==========================================================================
+   Typora 侧边栏（1:1 复刻 Antigravity 左侧栏 + 恢复原生右上角收起侧栏按钮）
+   ========================================================================== */
+
+#typora-sidebar {
+    background-color: var(--ag-sidebar);
+    color: var(--ag-muted);
+    font-family: var(--ag-font-sans);
+    font-size: 13px;
+    border-right: 1px solid var(--ag-border);
+}
+
+.typora-node #typora-sidebar {
+    top: 0;
+    bottom: 30px;
+    height: auto;
+    min-height: 0;
+    right: auto;
+    border: 0;
+    border-right: 1px solid var(--ag-border);
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.typora-node.pin-outline:not(.megamenu-opened):not(.typora-sourceview-on) #typora-sidebar {
+    left: 0;
+    width: var(--sidebar-width);
+}
+
+.info-panel-tab-wrapper {
+    padding-right: 36px;
+}
+
+/* 关键修复：显示 Typora 0.9.41 原生已绑定点击事件的侧栏收起按钮 #hide-sidebar-btn */
+.native-window .sidebar-osx-tab {
+    display: block;
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 28px;
+    height: 28px;
+    z-index: 10;
+}
+
+.native-window .sidebar-osx-tab .sidebar-tabs {
+    border: 0;
+    overflow: visible;
+    margin: 0;
+    width: 28px;
+}
+
+.native-window .sidebar-osx-tab #switch-sidebar-icon,
+.native-window .sidebar-osx-tab .sidebar-tab {
+    display: none;
+}
+
+.native-window .sidebar-osx-tab #hide-sidebar-btn {
+    display: block;
+    opacity: 1;
+    width: 28px;
+    height: 28px;
+    line-height: 26px;
+    text-align: center;
+    background-color: var(--ag-surface);
+    color: var(--ag-muted);
+    border: 1px solid var(--ag-border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.native-window .sidebar-osx-tab #hide-sidebar-btn:hover {
+    background-color: var(--ag-sidebar-active);
+    color: var(--ag-heading);
+    border-color: var(--ag-border-strong);
+}
+
+.info-panel-tab,
+.info-panel-tab-title {
+    color: var(--ag-muted);
+    font-family: var(--ag-font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.info-panel-tab:hover,
+.active-tab-files #info-panel-tab-file,
+.active-tab-outline #info-panel-tab-outline {
+    color: var(--ag-heading);
+}
+
+.info-panel-tab-border {
+    background-color: var(--ag-heading);
+    height: 1.5px;
+}
+
+.sidebar-content-content {
+    color: var(--ag-muted);
+    font-family: var(--ag-font-sans);
+    font-size: 13px;
+}
+
+#outline-content {
+    padding: 8px 10px 18px;
+}
+
+.outline-content .outline-item {
+    padding: 5px 8px;
+    margin: 1px 0;
+    border-radius: 6px;
+    line-height: 1.5;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.outline-content .outline-item:hover {
+    margin-left: 0;
+    margin-right: 0;
+    border: 0;
+    background-color: var(--ag-sidebar-hover);
+    color: var(--ag-heading);
+}
+
+.outline-content .outline-label {
+    color: inherit;
+    font-size: 12.5px;
+    text-decoration: none;
+}
+
+.pin-outline .outline-active,
+.pin-outline #outline-content .outline-active strong {
+    background-color: var(--ag-sidebar-active);
+    color: var(--ag-heading);
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.outline-expander::before {
+    color: var(--ag-muted);
+}
+
+/* 文件树列表 */
+.file-node-content {
+    color: var(--ag-muted);
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.file-node-content:hover {
+    background-color: var(--ag-sidebar-hover);
+    color: var(--ag-heading);
+}
+
+.file-node-background {
+    background: transparent;
+}
+
+.file-tree-node.active > .file-node-content,
+.file-tree-node.active > .file-node-background,
+.file-list-item.active {
+    background-color: var(--ag-sidebar-active);
+    color: var(--ag-heading);
+    border-radius: 6px;
+}
+
+.file-node-icon,
+.file-node-open-state {
+    color: var(--ag-muted);
+}
+
+.file-list-item {
+    border-bottom: 1px solid var(--ag-border);
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.file-list-item-summary {
+    color: var(--ag-muted);
+    font-size: 12px;
+}
+
+.sidebar-footer {
+    background-color: var(--ag-sidebar);
+    border-top: 1px solid var(--ag-border);
+    color: var(--ag-muted);
+    bottom: 0;
+    height: 30px;
+    box-sizing: border-box;
+}
+
+.typora-node #typora-sidebar .sidebar-footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    height: 30px;
+    z-index: 22;
+}
+
+.typora-node:not(.pin-outline) .sidebar-footer,
+.typora-node.typora-sourceview-on .sidebar-footer {
+    display: none !important;
+}
+
+/* ==========================================================================
+   顶部标题栏、底栏、源码模式、弹窗、菜单与滚动条
+   ========================================================================== */
+
+header,
+#top-titlebar,
+#top-titlebar * {
+    background-color: var(--ag-sidebar);
+    color: var(--ag-muted);
+}
+
+#top-titlebar .toolbar-icon:hover,
+#top-titlebar .btn:hover {
+    background-color: var(--ag-sidebar-hover);
+    color: var(--ag-heading);
+}
+
+.typora-node content {
+    bottom: 30px;
+    width: auto;
+}
+
+footer {
+    background-color: var(--ag-sidebar);
+    color: var(--ag-muted);
+    border-top: 1px solid var(--ag-border);
+}
+
+.typora-node footer {
+    display: block;
+    position: fixed;
+    height: 30px;
+    box-sizing: border-box;
+    bottom: 0;
+    border-top: 1px solid var(--ag-border);
+    background-color: var(--ag-sidebar);
+    z-index: 20;
+}
+
+.typora-node footer .footer-item {
+    line-height: 28px;
+}
+
+.typora-node .footer-btn {
+    display: inline-block;
+}
+
+.footer-btn:hover,
+#outline-btn:hover {
+    color: var(--ag-heading);
+    background-color: var(--ag-sidebar-hover);
+}
+
+/* 源码模式：归零 letter-spacing，确保左侧 gutter 绝不遮挡或拦截行首字符的鼠标点击 */
+#typora-source {
+    background-color: var(--ag-bg);
+    color: var(--ag-fg);
+    font-family: var(--ag-font-mono);
+    font-size: 14px;
+    line-height: 1.68;
+    letter-spacing: 0;
+    padding: 0;
+}
+
+#typora-source .CodeMirror-lines {
+    max-width: none;
+    margin: 0;
+    padding: 24px 36px 80px 68px;
+}
+
+#typora-source .CodeMirror-gutters,
+#typora-source .CodeMirror-gutter-wrapper {
+    pointer-events: none;
+}
+
+#typora-source .CodeMirror-linenumber {
+    color: var(--ag-muted);
+}
+
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+    border-left: 2px solid var(--ag-heading) !important;
+}
+
+.cm-s-typora-default .CodeMirror-activeline-background {
+    background: var(--ag-sidebar-hover);
+}
+
+/* 菜单、搜索栏、快捷打开、偏好弹窗 */
+.context-menu,
+.dropdown-menu,
+.megamenu-content,
+#typora-quick-open,
+.modal-content,
+.md-searchpanel,
+#md-searchpanel,
+.auto-suggest-container {
+    background-color: var(--ag-sidebar) !important;
+    color: var(--ag-fg) !important;
+    border-color: var(--ag-border) !important;
+}
+
+.megamenu-menu {
+    background-color: var(--ag-bg);
+    color: var(--ag-muted);
+    border-right: 1px solid var(--ag-border);
+}
+
+.megamenu-menu-list li a {
+    color: var(--ag-muted);
+}
+
+.megamenu-menu-list li a.active,
+.megamenu-menu-list li a:hover {
+    background-color: var(--ag-sidebar-active);
+    color: var(--ag-heading);
+}
+
+.dropdown-menu > li > a,
+.context-menu li a {
+    color: var(--ag-fg);
+}
+
+.dropdown-menu > li > a:hover,
+.context-menu li a:hover,
+.typora-quick-open-item.active {
+    background-color: var(--ag-sidebar-active) !important;
+    color: var(--ag-heading) !important;
+}
+
+.dropdown-menu .divider {
+    background-color: var(--ag-border);
+}
+
+input,
+textarea,
+#md-searchpanel input {
+    background-color: var(--ag-code-bg);
+    color: var(--ag-heading);
+    border-color: var(--ag-border);
+}
+
+.btn-default {
+    background-color: var(--ag-surface);
+    color: var(--ag-fg);
+    border-color: var(--ag-border);
+}
+
+.btn-default:hover {
+    background-color: var(--ag-sidebar-hover);
+    color: var(--ag-heading);
+    border-color: var(--ag-border-strong);
+}
+
+::selection {
+    background: var(--ag-selection);
+    color: var(--ag-heading);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--ag-scrollbar);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ag-scrollbar-hover);
+}
+
+/* ==========================================================================
+   响应式窄屏与打印 / PDF 导出优化
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    #write {
+        width: calc(100% - 20px);
+        margin: 10px 10px 40px;
+        padding: 22px 20px 64px;
+        border-radius: 10px;
+    }
+}
+
+@media print {
+    :root {
+        --ag-canvas: #ffffff;
+        --ag-bg: #ffffff;
+        --ag-fg: #1f1f1f;
+        --ag-heading: #111114;
+        --ag-muted: #5f6368;
+        --ag-border: #d8dae0;
+        --ag-code-bg: #f8f8fa;
+        --ag-code-header-bg: #f3f4f6;
+        --ag-code-border: #d8dae0;
+        --ag-code-fg: #1f1f1f;
+        --ag-table-head-bg: #f3f4f6;
+        --ag-table-row-alt: #fafafa;
+        --ag-table-border: #d0d3da;
+    }
+
+    html,
+    body,
+    #write {
+        background-color: #ffffff !important;
+        color: #1f1f1f !important;
+    }
+
+    #write {
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    #typora-sidebar,
+    footer,
+    #top-titlebar,
+    #ag-code-copy,
+    #ag-sidebar-resizer,
+    #write .md-fences > .code-tooltip {
+        display: none !important;
+    }
+
+    #write .md-fences,
+    #write blockquote,
+    #write .md-alert,
+    #write table {
+        page-break-inside: avoid;
+    }
+
+    #write h1,
+    #write h2,
+    #write h3 {
+        page-break-after: avoid;
+    }
+}

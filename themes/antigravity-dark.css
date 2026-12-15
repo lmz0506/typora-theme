@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Antigravity Dark — 微悬浮卡片护眼版 Antigravity Desktop 2.0 深色主题
+   四层冷灰景深：外画布(#0b0c0e) → 侧栏(#111215) → 悬浮正文卡(#141518) → 内嵌代码块(#0e0f12)
+   ========================================================================== */
+
+@import url("./antigravity/base.css");
+
+:root {
+    --is-dark: true;
+
+    /* 自然无硬框微悬浮：极克制色阶差(#0f1012 → #131417) + 几乎隐形的柔光边缘 + 漫反射阴影 */
+    --ag-canvas: #0f1012;
+    --ag-bg: #131417;
+    --ag-paper-border: rgba(255, 255, 255, 0.032);
+    --ag-paper-shadow: 0 2px 20px rgba(0, 0, 0, 0.30);
+    --ag-sidebar: #111215;
+    --ag-sidebar-hover: #1a1c22;
+    --ag-sidebar-active: #23262e;
+    --ag-surface: #181a20;
+    --ag-panel: #111215;
+
+    /* 文字与层级：柔和灰白正文(#d8dadf) + 清透标题(#eef0f3) */
+    --ag-fg: #d8dadf;
+    --ag-heading: #eef0f3;
+    --ag-muted: #9498a3;
+    --ag-muted-strong: #b8bcc6;
+
+    /* 边框、微润引用块与列表圆点 */
+    --ag-border: #252830;
+    --ag-border-strong: #3a3e49;
+    --ag-quote-bar: #3d414d;
+    --ag-quote-bg: rgba(255, 255, 255, 0.028);
+    --ag-quote-fg: #c9ccd4;
+    --ag-marker: #c8ccd4;
+
+    /* 超链接与选区 */
+    --ag-link: #6cb6ff;
+    --ag-link-hover: #92c9ff;
+    --ag-selection: rgba(108, 182, 255, 0.24);
+
+    /* 行内代码：柔和暗灰蓝胶囊 + 清晰淡钢蓝代码字 */
+    --ag-inline-code-bg: #1e2129;
+    --ag-inline-code-fg: #9bb8e8;
+
+    /* 代码块卡片：内嵌深凹槽底色 + 微亮 Header 顶栏，层次分明不发干 */
+    --ag-code-bg: #0e0f12;
+    --ag-code-header-bg: #181a20;
+    --ag-code-border: #252831;
+    --ag-code-lang: #9498a3;
+    --ag-code-fg: #e2e4e9;
+    --ag-code-gutter-bg: #111216;
+
+    /* 代码语法高亮：柔和化 Prism Okaidia */
+    --ag-syn-comment: #8491a1;
+    --ag-syn-keyword: #72d5e8;
+    --ag-syn-string: #a9dc6b;
+    --ag-syn-def: #e8dc82;
+    --ag-syn-property: #f46d91;
+    --ag-syn-number: #b894f6;
+    --ag-syn-operator: #72d5e8;
+    --ag-syn-punctuation: #e2e4e9;
+
+    /* 表格 */
+    --ag-table-head-bg: #191b22;
+    --ag-table-row-alt: #16181d;
+    --ag-table-border: #262932;
+
+    /* GitHub Alerts 五色：暗色护眼亮阶 + 7% 极淡微润背景 */
+    --ag-alert-note: #4493f8;
+    --ag-alert-note-bg: rgba(68, 147, 248, 0.075);
+    --ag-alert-tip: #3fb950;
+    --ag-alert-tip-bg: rgba(63, 185, 80, 0.075);
+    --ag-alert-important: #ab7df8;
+    --ag-alert-important-bg: rgba(171, 125, 248, 0.075);
+    --ag-alert-warning: #d29922;
+    --ag-alert-warning-bg: rgba(210, 153, 34, 0.085);
+    --ag-alert-caution: #f85149;
+    --ag-alert-caution-bg: rgba(248, 81, 73, 0.075);
+
+    /* 滚动条 */
+    --ag-scrollbar: #343740;
+    --ag-scrollbar-hover: #4c505c;
+
+    /* Typora 暗色补充变量 */
+    --rawblock-edit-panel-bd: #181a20;
+    --blur-text-color: rgba(216, 218, 223, 0.35);
+    --md-char-color: #747882;
+    --meta-content-color: #9bb8e8;
+}
+
+#write img {
+    opacity: 0.95;
+}
+
+.cm-s-typora-default .cm-header {
+    color: #eef0f3;
+}
+.cm-s-typora-default .cm-link {
+    color: #6cb6ff;
+}
+.cm-s-typora-default .cm-code {
+    color: #9bb8e8;
+}
+.cm-s-typora-default .cm-comment {
+    color: #8491a1;
+}
+.cm-s-typora-default .cm-quote {
+    color: #b8bcc6;
+}
+.cm-s-typora-default .cm-em,
+.cm-s-typora-default .cm-strong {
+    color: #eef0f3;
+}

@@ -1,0 +1,111 @@
+/* Drake 专用覆盖：关闭自动编号；图形预览采用浅色，源码沿用原代码配色。 */
+
+/* 只移除 CSS 自动计数，不修改标题文字中手写的编号。 */
+#write h1:before, #write h2:before, #write h3:before,
+#write h4:before, #write h5:before, #write h6:before,
+#write h3.md-focus.md-heading:before, #write h4.md-focus.md-heading:before,
+#write h5.md-focus.md-heading:before, #write h6.md-focus.md-heading:before,
+.outline-h1 > .outline-item > .outline-label:before,
+.outline-h2 > .outline-item > .outline-label:before,
+.outline-h3 > .outline-item > .outline-label:before,
+.outline-h4 > .outline-item > .outline-label:before,
+.outline-h5 > .outline-item > .outline-label:before,
+.outline-h6 > .outline-item > .outline-label:before {
+    content: none !important;
+    counter-increment: none !important;
+}
+
+/* 覆盖 Drake 的深色代码外框，仅在启用图形预览且不编辑源码时生效。 */
+#write.enable-diagrams .md-fences[lang="mermaid"]:not(.md-focus),
+#write.enable-diagrams .md-fences[lang="flow"]:not(.md-focus),
+#write.enable-diagrams .md-fences[lang="sequence"]:not(.md-focus),
+.enable-diagrams #write .md-fences[lang="mermaid"]:not(.md-focus),
+.enable-diagrams #write .md-fences[lang="flow"]:not(.md-focus),
+.enable-diagrams #write .md-fences[lang="sequence"]:not(.md-focus) {
+    padding: 14px 16px !important;
+    margin: 18px 0 24px;
+    border: 1px solid #dbe3ec;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #24364b;
+    box-shadow: none;
+}
+
+#write .md-diagram-panel {
+    --text-color: #24364b;
+    --bg-color: #ffffff;
+    --node-fill: #eff6ff;
+    --node-border: #8fa9c6;
+    --cluster-fill: #f7f9fc;
+    --cluster-border: #cbd5e1;
+    --note-fill: #fff9e9;
+    --note-border: #d4b96e;
+    margin-left: 0;
+    margin-top: 0;
+    padding: 8px 0;
+    color: #24364b;
+    background: #ffffff;
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+#write .md-diagram-panel svg {
+    max-width: 100%;
+    height: auto;
+    background: transparent;
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+}
+
+/* SVG 中的 HTML 标签不能继承代码块文本颜色或 width:inherit。 */
+#write .md-diagram-panel svg .label,
+#write .md-diagram-panel svg .label div,
+#write .md-diagram-panel svg .label span,
+#write .md-diagram-panel svg .edgeLabel,
+#write .md-diagram-panel svg .edgeLabel div,
+#write .md-diagram-panel svg .edgeLabel span {
+    width: auto;
+    color: #24364b !important;
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 1.55;
+}
+#write .md-diagram-panel svg text {
+    fill: #24364b;
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    font-size: 14px;
+}
+#write .md-diagram-panel svg .node rect,
+#write .md-diagram-panel svg .node circle,
+#write .md-diagram-panel svg .node ellipse,
+#write .md-diagram-panel svg .node polygon {
+    fill: #eff6ff;
+    stroke: #8fa9c6;
+    stroke-width: 1.25px;
+}
+#write .md-diagram-panel svg .node rect { rx: 6px; ry: 6px; }
+#write .md-diagram-panel svg .edgePath .path,
+#write .md-diagram-panel svg .flowchart-link {
+    stroke: #526b87;
+    stroke-width: 1.5px;
+}
+#write .md-diagram-panel svg marker path,
+#write .md-diagram-panel svg #arrowhead {
+    fill: #526b87;
+    stroke: #526b87;
+}
+#write .md-diagram-panel svg .edgeLabel { background: #ffffff; }
+#write .md-diagram-panel svg .edgeLabel rect {
+    fill: #ffffff;
+    opacity: .96;
+}
+#write .md-diagram-panel svg .cluster rect {
+    fill: #f7f9fc !important;
+    stroke: #cbd5e1 !important;
+    stroke-width: 1px !important;
+}
+
+@media print {
+    #write .md-diagram-panel { background: #ffffff !important; }
+    #write .md-diagram-panel svg .edgePath .path { stroke: #44566b; }
+}

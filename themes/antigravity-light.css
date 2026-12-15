@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Antigravity Light — 微悬浮卡片版 Antigravity Desktop 2.0 浅色主题
+   柔和灰外画布(#f2f3f6) + 纯白圆角微悬浮正文卡(#ffffff) + 微润 Alerts
+   ========================================================================== */
+
+@import url("./antigravity/base.css");
+
+:root {
+    --is-dark: false;
+
+    /* 自然无硬框微悬浮：柔灰画布(#f5f6f8) + 纯白正文面(#ffffff) + 极轻漫反射阴影 */
+    --ag-canvas: #f5f6f8;
+    --ag-bg: #ffffff;
+    --ag-paper-border: rgba(15, 23, 42, 0.045);
+    --ag-paper-shadow: 0 2px 16px rgba(15, 23, 42, 0.045);
+    --ag-sidebar: #f7f8fa;
+    --ag-sidebar-hover: #eceef2;
+    --ag-sidebar-active: #e4e7ee;
+    --ag-surface: #f8f9fb;
+    --ag-panel: #ffffff;
+
+    /* 文字与层级 */
+    --ag-fg: #1f1f1f;
+    --ag-heading: #111114;
+    --ag-muted: #5f6368;
+    --ag-muted-strong: #45474d;
+
+    /* 边框、微润引用块与列表圆点 */
+    --ag-border: #e5e7ed;
+    --ag-border-strong: #cfd3dc;
+    --ag-quote-bar: #cbd0da;
+    --ag-quote-bg: rgba(15, 23, 42, 0.028);
+    --ag-quote-fg: #3b3e46;
+    --ag-marker: #3b3e46;
+
+    /* 超链接与选区 */
+    --ag-link: #1a73e8;
+    --ag-link-hover: #1557b0;
+    --ag-selection: rgba(26, 115, 232, 0.16);
+
+    /* 行内代码 */
+    --ag-inline-code-bg: #eff2f6;
+    --ag-inline-code-fg: #2c5282;
+
+    /* 代码块卡片 */
+    --ag-code-bg: #f8f9fb;
+    --ag-code-header-bg: #f1f3f7;
+    --ag-code-border: #e4e6ec;
+    --ag-code-lang: #6b7280;
+    --ag-code-fg: #24292f;
+    --ag-code-gutter-bg: #f4f6f9;
+
+    /* 代码语法高亮 */
+    --ag-syn-comment: #6a737d;
+    --ag-syn-keyword: #0550ae;
+    --ag-syn-string: #116329;
+    --ag-syn-def: #953800;
+    --ag-syn-property: #cf222e;
+    --ag-syn-number: #8250df;
+    --ag-syn-operator: #0550ae;
+    --ag-syn-punctuation: #57606a;
+
+    /* 表格 */
+    --ag-table-head-bg: #f4f6f9;
+    --ag-table-row-alt: #fafbfd;
+    --ag-table-border: #e3e6ed;
+
+    /* GitHub Alerts 五色 + 极淡微润背景 */
+    --ag-alert-note: #0969da;
+    --ag-alert-note-bg: rgba(9, 105, 218, 0.055);
+    --ag-alert-tip: #1f883d;
+    --ag-alert-tip-bg: rgba(31, 136, 61, 0.055);
+    --ag-alert-important: #8250df;
+    --ag-alert-important-bg: rgba(130, 80, 223, 0.055);
+    --ag-alert-warning: #9a6700;
+    --ag-alert-warning-bg: rgba(154, 103, 0, 0.065);
+    --ag-alert-caution: #cf222e;
+    --ag-alert-caution-bg: rgba(207, 34, 46, 0.055);
+
+    /* 滚动条 */
+    --ag-scrollbar: #cdd1da;
+    --ag-scrollbar-hover: #a6abb8;
+
+    /* Typora 浅色补充变量 */
+    --rawblock-edit-panel-bd: #f1f3f7;
+    --blur-text-color: rgba(31, 31, 31, 0.38);
+    --md-char-color: #8c919a;
+    --meta-content-color: #2c5282;
+}
