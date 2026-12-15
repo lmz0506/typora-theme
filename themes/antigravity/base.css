@@ -17,8 +17,9 @@
     --ag-paper-border: rgba(15, 23, 42, 0.045);
     --ag-paper-shadow: 0 2px 16px rgba(15, 23, 42, 0.045);
     --ag-sidebar: #f7f8fa;
-    --ag-sidebar-hover: #eceef2;
-    --ag-sidebar-active: #e4e7ee;
+    --ag-sidebar-hover: rgba(15, 23, 42, 0.045);
+    --ag-sidebar-active: rgba(26, 115, 232, 0.09);
+    --ag-sidebar-active-fg: #1557b0;
     --ag-surface: #f8f9fb;
     --ag-panel: #ffffff;
     --ag-fg: #1f1f1f;
@@ -1113,8 +1114,9 @@ html body .outline-h6 > .outline-item > .outline-label::before {
 }
 
 .info-panel-tab-border {
-    background-color: var(--ag-heading);
-    height: 1.5px;
+    background-color: var(--ag-link);
+    height: 2px;
+    border-radius: 2px;
 }
 
 .sidebar-content-content {
@@ -1124,12 +1126,16 @@ html body .outline-h6 > .outline-item > .outline-label::before {
 }
 
 #outline-content {
-    padding: 8px 10px 18px;
+    padding: 8px 8px 20px;
 }
 
 .outline-content .outline-item {
-    padding: 5px 8px;
-    margin: 1px 0;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-right: 4px;
+    margin: 2px 0;
     border-radius: 6px;
     line-height: 1.5;
     transition: background-color 0.12s ease, color 0.12s ease;
@@ -1143,31 +1149,61 @@ html body .outline-h6 > .outline-item > .outline-label::before {
     color: var(--ag-heading);
 }
 
+.outline-content .outline-expander {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 24px;
+    line-height: 24px;
+    margin-top: 1px;
+    text-align: center;
+}
+
+.outline-content .outline-expander::before {
+    color: var(--ag-muted);
+}
+
 .outline-content .outline-label {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 4px 10px;
+    border-left: 2px solid transparent;
+    border-radius: 6px;
     color: inherit;
     font-size: 12.5px;
+    line-height: 1.5;
     text-decoration: none;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
-.pin-outline .outline-active,
-.pin-outline #outline-content .outline-active strong {
-    background-color: var(--ag-sidebar-active);
+.outline-content .outline-label:hover {
+    text-decoration: none;
     color: var(--ag-heading);
+}
+
+.pin-outline .outline-active {
+    background-color: var(--ag-sidebar-active);
+    border-left: 2px solid var(--ag-link);
+    border-radius: 0 6px 6px 0;
+    color: var(--ag-sidebar-active-fg) !important;
     font-weight: 600;
-    border-radius: 6px;
 }
 
-.outline-expander::before {
-    color: var(--ag-muted);
+.pin-outline #outline-content .outline-active strong {
+    background: transparent !important;
+    color: inherit !important;
+    font-weight: 600;
 }
 
-/* 文件树列表 */
+/* 文件树列表：与大纲选中态保持统一的微蓝指示条 + 柔和透明胶囊 */
 .file-node-content {
     color: var(--ag-muted);
-    padding-top: 5px;
-    padding-bottom: 5px;
+    padding: 5px 8px;
+    margin: 1px 4px;
+    border-left: 2px solid transparent;
     border-radius: 6px;
     font-size: 13px;
+    transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .file-node-content:hover {
@@ -1176,15 +1212,26 @@ html body .outline-h6 > .outline-item > .outline-label::before {
 }
 
 .file-node-background {
-    background: transparent;
+    background: transparent !important;
 }
 
-.file-tree-node.active > .file-node-content,
-.file-tree-node.active > .file-node-background,
+.file-tree-node.active > .file-node-content {
+    background-color: var(--ag-sidebar-active);
+    border-left: 2px solid var(--ag-link);
+    border-radius: 0 6px 6px 0;
+    color: var(--ag-sidebar-active-fg);
+    font-weight: 600;
+}
+
+.file-tree-node.active > .file-node-content .file-node-icon {
+    color: var(--ag-link);
+}
+
 .file-list-item.active {
     background-color: var(--ag-sidebar-active);
-    color: var(--ag-heading);
-    border-radius: 6px;
+    border-left: 2px solid var(--ag-link);
+    color: var(--ag-sidebar-active-fg);
+    border-radius: 0 6px 6px 0;
 }
 
 .file-node-icon,

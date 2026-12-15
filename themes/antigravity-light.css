@@ -14,8 +14,9 @@
     --ag-paper-border: rgba(15, 23, 42, 0.045);
     --ag-paper-shadow: 0 2px 16px rgba(15, 23, 42, 0.045);
     --ag-sidebar: #f7f8fa;
-    --ag-sidebar-hover: #eceef2;
-    --ag-sidebar-active: #e4e7ee;
+    --ag-sidebar-hover: rgba(15, 23, 42, 0.045);
+    --ag-sidebar-active: rgba(26, 115, 232, 0.09);
+    --ag-sidebar-active-fg: #1557b0;
     --ag-surface: #f8f9fb;
     --ag-panel: #ffffff;
 
