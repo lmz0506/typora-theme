@@ -63,6 +63,22 @@
     --ag-table-row-alt: #fafbfd;
     --ag-table-border: #e3e6ed;
 
+    /* Mermaid / 图表配色（浅色默认，深色由 antigravity-dark.css 覆写） */
+    --ag-diagram-node-bg: #f0f5fc;
+    --ag-diagram-node-border: #8eb2e0;
+    --ag-diagram-fg: #1f2328;
+    --ag-diagram-line: #64748b;
+    --ag-diagram-edge-bg: #ffffff;
+    --ag-diagram-cluster-bg: rgba(26, 115, 232, 0.045);
+    --ag-diagram-cluster-border: #cbd5e1;
+    --ag-diagram-note-bg: #fef9e7;
+    --ag-diagram-note-border: #e5c97b;
+    --ag-diagram-note-fg: #4a3b00;
+    --ag-diagram-task-bg: #dbeafe;
+    --ag-diagram-task-active-bg: #93c5fd;
+    --ag-diagram-task-done-bg: #e2e8f0;
+    --ag-diagram-grid: rgba(15, 23, 42, 0.14);
+
     /* GitHub Alerts 五色与极淡微润背景 */
     --ag-alert-note: #0969da;
     --ag-alert-note-bg: rgba(9, 105, 218, 0.055);
@@ -975,10 +991,242 @@ html body .outline-h6 > .outline-item > .outline-label::before {
     border-radius: 8px;
 }
 
+/* ==========================================================================
+   Mermaid 与内置图表（去掉双层边框、自适应防裁切、深/浅色全图元高对比清晰渲染）
+   ========================================================================== */
+
 #write .md-diagram-panel {
-    border: 1px solid var(--ag-border);
-    border-radius: 8px;
-    background-color: var(--ag-surface);
+    position: relative;
+    border: 0;
+    border-radius: 0 0 7px 7px;
+    background-color: transparent;
+    padding: 18px 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    text-align: center;
+}
+
+#write .md-diagram-panel svg {
+    max-width: 100%;
+    height: auto !important;
+    display: inline-block;
+    font-family: var(--ag-font-sans) !important;
+}
+
+/* Flowchart 节点与文字 */
+#write .md-diagram-panel .node rect,
+#write .md-diagram-panel .node circle,
+#write .md-diagram-panel .node ellipse,
+#write .md-diagram-panel .node polygon,
+#write .md-diagram-panel .node path {
+    fill: var(--ag-diagram-node-bg) !important;
+    stroke: var(--ag-diagram-node-border) !important;
+    stroke-width: 1.3px !important;
+}
+
+#write .md-diagram-panel .node rect {
+    rx: 6px;
+    ry: 6px;
+}
+
+#write .md-diagram-panel .label,
+#write .md-diagram-panel .node .label,
+#write .md-diagram-panel .node text,
+#write .md-diagram-panel .node tspan,
+#write .md-diagram-panel .node foreignObject,
+#write .md-diagram-panel .node foreignObject div,
+#write .md-diagram-panel .node foreignObject span,
+#write .md-diagram-panel .node foreignObject p {
+    color: var(--ag-diagram-fg) !important;
+    fill: var(--ag-diagram-fg) !important;
+    font-family: var(--ag-font-sans) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+/* 连线、箭头与连线标签 */
+#write .md-diagram-panel .edgePath .path,
+#write .md-diagram-panel .flowchart-link,
+#write .md-diagram-panel .relation,
+#write .md-diagram-panel .transition {
+    stroke: var(--ag-diagram-line) !important;
+    stroke-width: 1.5px !important;
+    fill: none !important;
+}
+
+#write .md-diagram-panel marker path,
+#write .md-diagram-panel #arrowhead,
+#write .md-diagram-panel .arrowheadPath,
+#write .md-diagram-panel #crosshead path {
+    fill: var(--ag-diagram-line) !important;
+    stroke: var(--ag-diagram-line) !important;
+}
+
+#write .md-diagram-panel .edgeLabel,
+#write .md-diagram-panel .edgeLabel rect {
+    background-color: var(--ag-diagram-edge-bg) !important;
+    fill: var(--ag-diagram-edge-bg) !important;
+    color: var(--ag-diagram-fg) !important;
+    border-radius: 4px;
+}
+
+#write .md-diagram-panel .edgeLabel span,
+#write .md-diagram-panel .edgeLabel div,
+#write .md-diagram-panel .edgeLabel p,
+#write .md-diagram-panel .edgeLabel text {
+    color: var(--ag-diagram-fg) !important;
+    fill: var(--ag-diagram-fg) !important;
+    background-color: var(--ag-diagram-edge-bg) !important;
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+/* Subgraph 子图分组 */
+#write .md-diagram-panel .cluster rect {
+    fill: var(--ag-diagram-cluster-bg) !important;
+    stroke: var(--ag-diagram-cluster-border) !important;
+    stroke-width: 1.2px !important;
+    rx: 8px !important;
+    ry: 8px !important;
+}
+
+#write .md-diagram-panel .cluster text,
+#write .md-diagram-panel .cluster span,
+#write .md-diagram-panel .cluster div {
+    fill: var(--ag-heading) !important;
+    color: var(--ag-heading) !important;
+    font-weight: 600;
+}
+
+/* Sequence 时序图 */
+#write .md-diagram-panel .actor {
+    fill: var(--ag-diagram-node-bg) !important;
+    stroke: var(--ag-diagram-node-border) !important;
+    stroke-width: 1.3px !important;
+}
+
+#write .md-diagram-panel text.actor,
+#write .md-diagram-panel text.actor > tspan {
+    fill: var(--ag-diagram-fg) !important;
+    stroke: none !important;
+}
+
+#write .md-diagram-panel .actor-line {
+    stroke: var(--ag-diagram-line) !important;
+}
+
+#write .md-diagram-panel .messageLine0,
+#write .md-diagram-panel .messageLine1 {
+    stroke: var(--ag-diagram-line) !important;
+    stroke-width: 1.5px !important;
+}
+
+#write .md-diagram-panel .messageText,
+#write .md-diagram-panel .loopText,
+#write .md-diagram-panel .titleText {
+    fill: var(--ag-diagram-fg) !important;
+    stroke: none !important;
+}
+
+#write .md-diagram-panel .labelBox {
+    fill: var(--ag-diagram-node-bg) !important;
+    stroke: var(--ag-diagram-node-border) !important;
+}
+
+#write .md-diagram-panel .labelText {
+    fill: var(--ag-diagram-fg) !important;
+    stroke: none !important;
+}
+
+#write .md-diagram-panel .loopLine {
+    stroke: var(--ag-diagram-node-border) !important;
+    stroke-width: 1.5px !important;
+}
+
+#write .md-diagram-panel .note {
+    fill: var(--ag-diagram-note-bg) !important;
+    stroke: var(--ag-diagram-note-border) !important;
+}
+
+#write .md-diagram-panel .noteText,
+#write .md-diagram-panel .noteText > tspan {
+    fill: var(--ag-diagram-note-fg) !important;
+    stroke: none !important;
+}
+
+/* Gantt 甘特图 */
+#write .md-diagram-panel .sectionTitle,
+#write .md-diagram-panel .sectionTitle0,
+#write .md-diagram-panel .sectionTitle1,
+#write .md-diagram-panel .sectionTitle2,
+#write .md-diagram-panel .sectionTitle3 {
+    fill: var(--ag-diagram-fg) !important;
+}
+
+#write .md-diagram-panel .grid .tick {
+    stroke: var(--ag-diagram-grid) !important;
+}
+
+#write .md-diagram-panel .grid .tick text {
+    fill: var(--ag-muted) !important;
+}
+
+#write .md-diagram-panel .task0,
+#write .md-diagram-panel .task1,
+#write .md-diagram-panel .task2,
+#write .md-diagram-panel .task3 {
+    fill: var(--ag-diagram-task-bg) !important;
+    stroke: var(--ag-diagram-node-border) !important;
+}
+
+#write .md-diagram-panel .active0,
+#write .md-diagram-panel .active1,
+#write .md-diagram-panel .active2,
+#write .md-diagram-panel .active3 {
+    fill: var(--ag-diagram-task-active-bg) !important;
+    stroke: var(--ag-link) !important;
+}
+
+#write .md-diagram-panel .done0,
+#write .md-diagram-panel .done1,
+#write .md-diagram-panel .done2,
+#write .md-diagram-panel .done3 {
+    fill: var(--ag-diagram-task-done-bg) !important;
+    stroke: var(--ag-border-strong) !important;
+}
+
+#write .md-diagram-panel .taskText,
+#write .md-diagram-panel .taskText0,
+#write .md-diagram-panel .taskText1,
+#write .md-diagram-panel .taskText2,
+#write .md-diagram-panel .taskText3,
+#write .md-diagram-panel .activeText0,
+#write .md-diagram-panel .activeText1,
+#write .md-diagram-panel .activeText2,
+#write .md-diagram-panel .activeText3,
+#write .md-diagram-panel .doneText0,
+#write .md-diagram-panel .doneText1,
+#write .md-diagram-panel .doneText2,
+#write .md-diagram-panel .doneText3,
+#write .md-diagram-panel .taskTextOutsideRight,
+#write .md-diagram-panel .taskTextOutsideLeft,
+#write .md-diagram-panel .taskTextOutside0,
+#write .md-diagram-panel .taskTextOutside1,
+#write .md-diagram-panel .taskTextOutside2,
+#write .md-diagram-panel .taskTextOutside3 {
+    fill: var(--ag-diagram-fg) !important;
+}
+
+#write .md-diagram-panel .today {
+    stroke: var(--ag-alert-caution) !important;
+}
+
+div.mermaidTooltip {
+    background: var(--ag-sidebar) !important;
+    color: var(--ag-heading) !important;
+    border: 1px solid var(--ag-border-strong) !important;
+    border-radius: 6px;
+    padding: 4px 8px;
 }
 
 #write .md-math-block,
@@ -1479,6 +1727,13 @@ textarea,
         --ag-table-head-bg: #f3f4f6;
         --ag-table-row-alt: #fafafa;
         --ag-table-border: #d0d3da;
+        --ag-diagram-node-bg: #f0f5fc;
+        --ag-diagram-node-border: #8eb2e0;
+        --ag-diagram-fg: #1f2328;
+        --ag-diagram-line: #475569;
+        --ag-diagram-edge-bg: #ffffff;
+        --ag-diagram-cluster-bg: rgba(26, 115, 232, 0.04);
+        --ag-diagram-cluster-border: #cbd5e1;
     }
 
     html,

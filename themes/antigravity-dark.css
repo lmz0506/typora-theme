@@ -66,6 +66,22 @@
     --ag-table-row-alt: #16181d;
     --ag-table-border: #262932;
 
+    /* Mermaid / 图表配色（深蓝灰节点 + 柔和蓝边框 + 清晰柔白文字 + 亮灰蓝连线箭头） */
+    --ag-diagram-node-bg: #1c202a;
+    --ag-diagram-node-border: #4e73a8;
+    --ag-diagram-fg: #e6edf3;
+    --ag-diagram-line: #8b949e;
+    --ag-diagram-edge-bg: #161922;
+    --ag-diagram-cluster-bg: rgba(108, 182, 255, 0.06);
+    --ag-diagram-cluster-border: #3a4254;
+    --ag-diagram-note-bg: #2a2417;
+    --ag-diagram-note-border: #8a6d29;
+    --ag-diagram-note-fg: #f3dfad;
+    --ag-diagram-task-bg: #223047;
+    --ag-diagram-task-active-bg: #2d4b75;
+    --ag-diagram-task-done-bg: #232730;
+    --ag-diagram-grid: rgba(255, 255, 255, 0.14);
+
     /* GitHub Alerts 五色：暗色护眼亮阶 + 7% 极淡微润背景 */
     --ag-alert-note: #4493f8;
     --ag-alert-note-bg: rgba(68, 147, 248, 0.075);
