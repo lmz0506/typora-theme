@@ -86,21 +86,32 @@ Typora/themes/
 
 ---
 
-## 可选增强：Typora 0.9.x 开启五色 GitHub Alerts 与代码复制
+## 可选增强：挂载 `enhance.js`（Mermaid 缩放/看大图/白底导出/容错 + 代码复制）
 
-> **说明**：Typora 1.8+ 已原生支持 `> [!NOTE]` 等 GitHub Alerts 语法，无需此步骤；如果你使用的是 **Typora 0.9.x（例如 0.9.41）**，可挂载 `antigravity/enhance.js` 获得：
-> 1. 五色 GitHub Alerts（`NOTE` / `TIP` / `IMPORTANT` / `WARNING` / `CAUTION`）实时渲染（不改动 Markdown 原文，光标移入时自动显示源码以便编辑）；
-> 2. 代码块右上角悬浮「复制」按钮；
-> 3. 左侧边栏边缘拖动调节宽度（双击恢复默认 `260px`）。
+> **功能说明**（兼容 **Typora 1.x** 与 **Typora 0.9.x**）：
+> 1. **Mermaid 图表引擎与交互增强（悬浮工具条，零污染 Markdown 原文）**：
+>    - **ELK 正交分层布局 + 正文一屏完整自适应**：默认启用 Typora 1.x 内置的 Mermaid 11 **ELK 正交布局引擎**（90° 横平竖直折线 + `600px` 宽节点不硬折行），并且无论流程图多大，在正常文档视图中自动等比适配一屏完整展示；
+>    - **`Ctrl + 滚轮` 局部缩放**：鼠标放在 Mermaid 图表上按 `Ctrl + 滚轮` 平滑缩放（`40% ~ 400%`），不触发整个 Typora 窗口缩放，点击百分比一键重置 `100%`；
+>    - **Antigravity 风格圆角悬浮「看大图」弹窗**：支持滚轮围绕光标缩放（`25% ~ 500%`）、按住左键自由拖拽平移、双击/按 `0` 自适应居中、点击空白或按 `Esc` 退出；
+>    - **固定浅色白底 2x 高清复制 & 导出 PNG**：无论当前深色或浅色主题，点击「复制图」直接将干净白底 2x 高清 PNG 写入系统剪贴板（可直接 `Ctrl + V` 贴进 Word / PPT / 微信 / 钉钉），点击「导出PNG」自动按最近标题命名下载；
+> 2. **Mermaid 时序图双向箭头自动容错（不修改 Markdown 原文）**：在渲染内存中将 AI 常生成的非标 `<-->` / `<->` 自动规范为 Mermaid 10/11 原生双向箭头 `<<->>`（`<-->>` → `<<-->>`），实时预览与导出同时生效；老版 Typora 0.9.x 下额外兼容 `autonumber` 与 `par`。
+> 3. **代码块右上角悬浮「复制」按钮** 与 **左侧边栏边缘拖动调宽**（双击恢复默认 `260px`）。
+> 4. **Typora 0.9.x 五色 GitHub Alerts 渲染**（Typora 1.8+ 自动跳过原生 `.md-alert`，零冲突）。
 >
-> 该脚本严格通过 `--antigravity-enabled: 1` 门控，**仅在启用 Antigravity Dark / Light 主题时生效**，切换其他主题自动静默关闭。
+> 除通用 Mermaid 容错外，其余样式增强严格通过 `--antigravity-enabled: 1` 门控，切换其他主题自动静默关闭。
 
-### Windows PowerShell 一键挂载（会自动备份 `window.html`）
+### Windows PowerShell 一键挂载（自动识别 Typora 1.x / 0.9.x 并备份 `window.html`）
 
-请先将脚本中的 `$typoraWindowHtml` 改为你本机 Typora 安装路径下的 `window.html`（例如 `E:\Typora\resources\app\window.html` 或 `C:\Program Files\Typora\resources\app\window.html`）：
+请将 `$typoraRoot` 改为你本机 Typora 安装目录（如 `E:\Typora` 或 `C:\Program Files\Typora`）：
 
 ```powershell
-$typoraWindowHtml = "E:\Typora\resources\app\window.html"
+$typoraRoot = "E:\Typora"
+# Typora 1.x 使用 resources\window.html；Typora 0.9.x 使用 resources\app\window.html
+$typoraWindowHtml = if (Test-Path "$typoraRoot\resources\window.html") {
+    "$typoraRoot\resources\window.html"
+} else {
+    "$typoraRoot\resources\app\window.html"
+}
 $backup = "$typoraWindowHtml.ag_bak"
 $enhancePath = ($env:APPDATA + "\Typora\themes\antigravity\enhance.js") -replace "\\", "/"
 $tag = "<script id=`"antigravity-enhance-script`" src=`"file:///$enhancePath`"></script>"
@@ -113,18 +124,21 @@ if ($content -notlike "*antigravity-enhance-script*") {
     $idx = $content.LastIndexOf("</body>")
     $content = $content.Insert($idx, $tag)
     [System.IO.File]::WriteAllText($typoraWindowHtml, $content, [System.Text.UTF8Encoding]::new($false))
-    Write-Output "挂载成功，请重启 Typora 生效。"
+    Write-Output "挂载成功（$typoraWindowHtml），请重启 Typora 生效。"
 } else {
-    Write-Output "已挂载，无需重复操作。"
+    Write-Output "已挂载（$typoraWindowHtml），无需重复操作。"
 }
 ```
 
 ### 卸载恢复增强脚本
 
-如需还原 `window.html`，直接用备份文件覆盖即可：
+如需还原 `window.html`，直接用同目录下的 `.ag_bak` 备份文件覆盖即可：
 
 ```powershell
-Copy-Item "E:\Typora\resources\app\window.html.ag_bak" "E:\Typora\resources\app\window.html" -Force
+# Typora 1.x:
+Copy-Item "E:\Typora\resources\window.html.ag_bak" "E:\Typora\resources\window.html" -Force
+# Typora 0.9.x:
+# Copy-Item "E:\Typora\resources\app\window.html.ag_bak" "E:\Typora\resources\app\window.html" -Force
 ```
 
 ---

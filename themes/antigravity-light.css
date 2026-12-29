@@ -7,6 +7,7 @@
 
 :root {
     --is-dark: false;
+    --mermaid-theme: default;
 
     /* 自然无硬框微悬浮：柔灰画布(#f5f6f8) + 纯白正文面(#ffffff) + 极轻漫反射阴影 */
     --ag-canvas: #f5f6f8;
@@ -66,13 +67,14 @@
     --ag-table-row-alt: #fafbfd;
     --ag-table-border: #e3e6ed;
 
-    /* Mermaid / 图表配色（浅色柔和蓝灰节点 + 深色清晰文字与连线） */
-    --ag-diagram-node-bg: #f0f5fc;
-    --ag-diagram-node-border: #8eb2e0;
+    /* Mermaid / 图表配色（浅色极简克制卡片） */
+    --ag-diagram-bg: #f8f9fb;
+    --ag-diagram-node-bg: #ffffff;
+    --ag-diagram-node-border: #cfd7e3;
     --ag-diagram-fg: #1f2328;
     --ag-diagram-line: #64748b;
-    --ag-diagram-edge-bg: #ffffff;
-    --ag-diagram-cluster-bg: rgba(26, 115, 232, 0.045);
+    --ag-diagram-edge-bg: #f8f9fb;
+    --ag-diagram-cluster-bg: rgba(15, 23, 42, 0.025);
     --ag-diagram-cluster-border: #cbd5e1;
     --ag-diagram-note-bg: #fef9e7;
     --ag-diagram-note-border: #e5c97b;
@@ -81,6 +83,8 @@
     --ag-diagram-task-active-bg: #93c5fd;
     --ag-diagram-task-done-bg: #e2e8f0;
     --ag-diagram-grid: rgba(15, 23, 42, 0.14);
+    --ag-diagram-seq-num: #ffffff;
+    --ag-diagram-seq-circle: #334155;
 
     /* GitHub Alerts 五色 + 极淡微润背景 */
     --ag-alert-note: #0969da;

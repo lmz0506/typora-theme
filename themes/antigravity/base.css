@@ -63,13 +63,14 @@
     --ag-table-row-alt: #fafbfd;
     --ag-table-border: #e3e6ed;
 
-    /* Mermaid / 图表配色（浅色默认，深色由 antigravity-dark.css 覆写） */
-    --ag-diagram-node-bg: #f0f5fc;
-    --ag-diagram-node-border: #8eb2e0;
+    /* Mermaid / 图表配色（1:1 复刻 Antigravity 极简克制风格；浅色默认，深色由 dark 覆写） */
+    --ag-diagram-bg: #f8f9fb;
+    --ag-diagram-node-bg: #ffffff;
+    --ag-diagram-node-border: #d0d7e2;
     --ag-diagram-fg: #1f2328;
     --ag-diagram-line: #64748b;
-    --ag-diagram-edge-bg: #ffffff;
-    --ag-diagram-cluster-bg: rgba(26, 115, 232, 0.045);
+    --ag-diagram-edge-bg: #f8f9fb;
+    --ag-diagram-cluster-bg: rgba(15, 23, 42, 0.025);
     --ag-diagram-cluster-border: #cbd5e1;
     --ag-diagram-note-bg: #fef9e7;
     --ag-diagram-note-border: #e5c97b;
@@ -78,6 +79,8 @@
     --ag-diagram-task-active-bg: #93c5fd;
     --ag-diagram-task-done-bg: #e2e8f0;
     --ag-diagram-grid: rgba(15, 23, 42, 0.14);
+    --ag-diagram-seq-num: #ffffff;
+    --ag-diagram-seq-circle: #334155;
 
     /* GitHub Alerts 五色与极淡微润背景 */
     --ag-alert-note: #0969da;
@@ -939,6 +942,395 @@ html body .outline-h6 > .outline-item > .outline-label::before {
     border-color: var(--ag-border-strong);
 }
 
+/* Mermaid 卡片采用极简整洁画布，非编辑态隐藏多余的顶部语言标题条 */
+#write .md-fences[lang="mermaid"]:not(.md-focus)::before {
+    display: none;
+}
+
+#write .md-fences[lang="mermaid"] {
+    background-color: var(--ag-diagram-bg);
+    border-color: var(--ag-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Mermaid 图表悬浮工具条（极简半透明浮胶囊，零侵占正文与画布） */
+#ag-diagram-toolbar {
+    position: fixed;
+    z-index: 48;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 8px;
+    background-color: rgba(22, 23, 28, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    font-family: var(--ag-font-sans);
+    font-size: 11.5px;
+    line-height: 1;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#ag-diagram-toolbar[hidden] {
+    display: none !important;
+}
+
+#ag-diagram-toolbar button {
+    height: 24px;
+    min-width: 24px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #c8cbd2;
+    font-family: var(--ag-font-sans);
+    font-size: 11.5px;
+    line-height: 24px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#ag-diagram-toolbar button:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+}
+
+#ag-diagram-toolbar button.ag-dg-zoom-val {
+    min-width: 42px;
+    padding: 0 4px;
+    font-variant-numeric: tabular-nums;
+    color: #e6e7eb;
+}
+
+#ag-diagram-toolbar .ag-dg-sep {
+    width: 1px;
+    height: 13px;
+    margin: 0 2px;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Antigravity 风格居中悬浮卡片看大图弹窗（92vw × 90vh 精致圆角卡片 + 极简浮胶囊控制栏） */
+#ag-diagram-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: rgba(5, 6, 8, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    font-family: var(--ag-font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#ag-diagram-modal[hidden] {
+    display: none !important;
+}
+
+#ag-diagram-modal .ag-modal-card {
+    position: relative;
+    width: 90vw;
+    height: 88vh;
+    max-width: 1680px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--ag-diagram-bg);
+    border: 1px solid var(--ag-border-strong);
+    border-radius: 14px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.60);
+}
+
+#ag-diagram-modal .ag-modal-floating-bar {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 9px;
+    background-color: rgba(22, 23, 28, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+#ag-diagram-modal .ag-modal-floating-bar button {
+    height: 26px;
+    min-width: 26px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #d0d3da;
+    font-family: var(--ag-font-sans);
+    font-size: 12px;
+    line-height: 26px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#ag-diagram-modal .ag-modal-floating-bar button:hover {
+    background-color: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
+}
+
+#ag-diagram-modal .ag-modal-floating-bar button.ag-modal-primary {
+    color: #7cc0ff;
+}
+
+#ag-diagram-modal .ag-modal-floating-bar .ag-dg-sep {
+    width: 1px;
+    height: 14px;
+    margin: 0 2px;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+#ag-diagram-modal .ag-modal-title-pill {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    z-index: 12;
+    max-width: 46%;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background-color: rgba(22, 23, 28, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #d8dadf;
+    font-size: 12.5px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+#ag-diagram-modal .ag-modal-hint-pill {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: rgba(22, 23, 28, 0.70);
+    color: #9498a3;
+    font-size: 11.5px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+#ag-diagram-modal .ag-modal-stage {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: grab;
+    background-color: var(--ag-diagram-bg);
+}
+
+#ag-diagram-modal .ag-modal-stage.ag-dragging {
+    cursor: grabbing;
+}
+
+#ag-diagram-modal .ag-modal-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    overflow: visible;
+    letter-spacing: 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+#ag-diagram-modal .ag-modal-canvas svg {
+    display: block;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    font-family: var(--ag-font-sans) !important;
+    letter-spacing: 0 !important;
+}
+
+/* 同步覆盖正文与弹窗的 Mermaid 全部图元：1:1 Antigravity 极简深炭灰风格，彻底杜绝亮灰死块 */
+#write .md-diagram-panel .node rect,
+#write .md-diagram-panel .node circle,
+#write .md-diagram-panel .node ellipse,
+#write .md-diagram-panel .node polygon,
+#write .md-diagram-panel .node path,
+#ag-diagram-modal .ag-modal-canvas .node rect,
+#ag-diagram-modal .ag-modal-canvas .node circle,
+#ag-diagram-modal .ag-modal-canvas .node ellipse,
+#ag-diagram-modal .ag-modal-canvas .node polygon,
+#ag-diagram-modal .ag-modal-canvas .node path {
+    fill: var(--ag-diagram-node-bg) !important;
+    stroke: var(--ag-diagram-node-border) !important;
+    stroke-width: 1.2px !important;
+}
+
+#write .md-diagram-panel .node rect,
+#ag-diagram-modal .ag-modal-canvas .node rect {
+    rx: 6px;
+    ry: 6px;
+}
+
+#write .md-diagram-panel .cluster rect,
+#ag-diagram-modal .ag-modal-canvas .cluster rect {
+    fill: var(--ag-diagram-cluster-bg) !important;
+    stroke: var(--ag-diagram-cluster-border) !important;
+    stroke-width: 1px !important;
+    rx: 8px !important;
+    ry: 8px !important;
+}
+
+#write .md-diagram-panel .cluster text,
+#write .md-diagram-panel .cluster span,
+#write .md-diagram-panel .cluster div,
+#write .md-diagram-panel .cluster-label span,
+#write .md-diagram-panel .cluster-label div,
+#write .md-diagram-panel .cluster-label p,
+#ag-diagram-modal .ag-modal-canvas .cluster text,
+#ag-diagram-modal .ag-modal-canvas .cluster span,
+#ag-diagram-modal .ag-modal-canvas .cluster div,
+#ag-diagram-modal .ag-modal-canvas .cluster-label span,
+#ag-diagram-modal .ag-modal-canvas .cluster-label div,
+#ag-diagram-modal .ag-modal-canvas .cluster-label p {
+    fill: var(--ag-heading) !important;
+    color: var(--ag-heading) !important;
+    font-family: var(--ag-font-sans) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+#write .md-diagram-panel .label,
+#write .md-diagram-panel .nodeLabel,
+#write .md-diagram-panel .node text,
+#write .md-diagram-panel .node tspan,
+#write .md-diagram-panel .node foreignObject,
+#write .md-diagram-panel .node foreignObject div,
+#write .md-diagram-panel .node foreignObject span,
+#write .md-diagram-panel .node foreignObject p,
+#ag-diagram-modal .ag-modal-canvas .label,
+#ag-diagram-modal .ag-modal-canvas .nodeLabel,
+#ag-diagram-modal .ag-modal-canvas .node text,
+#ag-diagram-modal .ag-modal-canvas .node tspan,
+#ag-diagram-modal .ag-modal-canvas .node foreignObject,
+#ag-diagram-modal .ag-modal-canvas .node foreignObject div,
+#ag-diagram-modal .ag-modal-canvas .node foreignObject span,
+#ag-diagram-modal .ag-modal-canvas .node foreignObject p {
+    color: var(--ag-diagram-fg) !important;
+    fill: var(--ag-diagram-fg) !important;
+    font-family: var(--ag-font-sans) !important;
+    font-size: 13px !important;
+    line-height: 1.38 !important;
+    letter-spacing: 0 !important;
+}
+
+#write .md-diagram-panel foreignObject,
+#ag-diagram-modal .ag-modal-canvas foreignObject {
+    overflow: visible !important;
+}
+
+#write .md-diagram-panel .edgePath .path,
+#write .md-diagram-panel .flowchart-link,
+#write .md-diagram-panel .relation,
+#write .md-diagram-panel .transition,
+#ag-diagram-modal .ag-modal-canvas .edgePath .path,
+#ag-diagram-modal .ag-modal-canvas .flowchart-link,
+#ag-diagram-modal .ag-modal-canvas .relation,
+#ag-diagram-modal .ag-modal-canvas .transition {
+    stroke: var(--ag-diagram-line) !important;
+    stroke-width: 1.3px !important;
+    fill: none !important;
+}
+
+#write .md-diagram-panel marker path,
+#write .md-diagram-panel #arrowhead,
+#write .md-diagram-panel .arrowheadPath,
+#ag-diagram-modal .ag-modal-canvas marker path,
+#ag-diagram-modal .ag-modal-canvas #arrowhead,
+#ag-diagram-modal .ag-modal-canvas .arrowheadPath {
+    fill: var(--ag-diagram-line) !important;
+    stroke: var(--ag-diagram-line) !important;
+}
+
+#write .md-diagram-panel .edgeLabel,
+#write .md-diagram-panel .edgeLabel rect,
+#write .md-diagram-panel .edgeLabel span,
+#write .md-diagram-panel .edgeLabel div,
+#write .md-diagram-panel .edgeLabel p,
+#ag-diagram-modal .ag-modal-canvas .edgeLabel,
+#ag-diagram-modal .ag-modal-canvas .edgeLabel rect,
+#ag-diagram-modal .ag-modal-canvas .edgeLabel span,
+#ag-diagram-modal .ag-modal-canvas .edgeLabel div,
+#ag-diagram-modal .ag-modal-canvas .edgeLabel p {
+    background-color: var(--ag-diagram-edge-bg) !important;
+    fill: var(--ag-diagram-edge-bg) !important;
+    color: var(--ag-diagram-fg) !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0 !important;
+}
+
+#ag-diagram-modal .ag-modal-canvas .actor {
+    fill: var(--ag-diagram-node-bg) !important;
+    stroke: var(--ag-diagram-node-border) !important;
+    stroke-width: 1.2px !important;
+}
+
+#ag-diagram-modal .ag-modal-canvas text.actor,
+#ag-diagram-modal .ag-modal-canvas text.actor > tspan,
+#ag-diagram-modal .ag-modal-canvas .messageText,
+#ag-diagram-modal .ag-modal-canvas .loopText,
+#ag-diagram-modal .ag-modal-canvas .loopText > tspan,
+#ag-diagram-modal .ag-modal-canvas .labelText,
+#ag-diagram-modal .ag-modal-canvas .labelText > tspan {
+    fill: var(--ag-diagram-fg) !important;
+    stroke: none !important;
+}
+
+#ag-diagram-modal .ag-modal-canvas .actor-line,
+#ag-diagram-modal .ag-modal-canvas .messageLine0,
+#ag-diagram-modal .ag-modal-canvas .messageLine1 {
+    stroke: var(--ag-diagram-line) !important;
+}
+
+#ag-diagram-modal .ag-modal-canvas .labelBox {
+    fill: var(--ag-diagram-node-bg) !important;
+    stroke: var(--ag-diagram-node-border) !important;
+}
+
+#ag-diagram-modal .ag-modal-canvas .loopLine {
+    stroke: var(--ag-diagram-cluster-border) !important;
+}
+
+#ag-diagram-modal .ag-modal-canvas text.sequenceNumber {
+    fill: var(--ag-diagram-seq-num) !important;
+    stroke: none !important;
+    font-weight: 700 !important;
+}
+
 /* 左侧栏宽度拖拽手柄（由 enhance.js 挂载） */
 #ag-sidebar-resizer {
     display: none;
@@ -992,25 +1384,46 @@ html body .outline-h6 > .outline-item > .outline-label::before {
 }
 
 /* ==========================================================================
-   Mermaid 与内置图表（去掉双层边框、自适应防裁切、深/浅色全图元高对比清晰渲染）
+   Mermaid 与内置图表（默认保证一屏内完整看全 + 1:1 Antigravity 极简质感）
    ========================================================================== */
 
 #write .md-diagram-panel {
     position: relative;
     border: 0;
-    border-radius: 0 0 7px 7px;
-    background-color: transparent;
-    padding: 18px 14px;
-    overflow-x: auto;
-    overflow-y: hidden;
+    border-radius: 10px;
+    background-color: var(--ag-diagram-bg);
+    padding: 20px 18px;
+    overflow: hidden;
     text-align: center;
+    letter-spacing: 0;
+    font-size: 13px;
+    line-height: 1.4;
 }
 
-#write .md-diagram-panel svg {
-    max-width: 100%;
+#write .md-diagram-panel[data-ag-zoomed="1"] {
+    overflow: auto;
+    text-align: left;
+    max-height: calc(100vh - 140px);
+}
+
+/* 核心：默认状态下无论流程图有多高多大，都等比自适应在一屏内完整看全 */
+#write .md-diagram-panel:not([data-ag-zoomed="1"]) svg {
+    width: auto !important;
     height: auto !important;
+    max-width: 100% !important;
+    max-height: calc(100vh - 180px) !important;
     display: inline-block;
     font-family: var(--ag-font-sans) !important;
+    letter-spacing: 0 !important;
+}
+
+#write .md-diagram-panel[data-ag-zoomed="1"] svg {
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    display: block;
+    font-family: var(--ag-font-sans) !important;
+    letter-spacing: 0 !important;
 }
 
 /* Flowchart 节点与文字 */
@@ -1123,9 +1536,32 @@ html body .outline-h6 > .outline-item > .outline-label::before {
 
 #write .md-diagram-panel .messageText,
 #write .md-diagram-panel .loopText,
+#write .md-diagram-panel .loopText > tspan,
 #write .md-diagram-panel .titleText {
     fill: var(--ag-diagram-fg) !important;
     stroke: none !important;
+}
+
+#write .md-diagram-panel text.sequenceNumber {
+    fill: var(--ag-diagram-seq-num) !important;
+    stroke: none !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+}
+
+#write .md-diagram-panel .cluster-label span,
+#write .md-diagram-panel .cluster-label div,
+#write .md-diagram-panel .cluster-label p {
+    color: var(--ag-heading) !important;
+    fill: var(--ag-heading) !important;
+    font-weight: 600;
+}
+
+#write .md-diagram-panel .nodeLabel {
+    color: var(--ag-diagram-fg) !important;
+    font-family: var(--ag-font-sans) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
 }
 
 #write .md-diagram-panel .labelBox {
@@ -1758,6 +2194,8 @@ textarea,
     footer,
     #top-titlebar,
     #ag-code-copy,
+    #ag-diagram-toolbar,
+    #ag-diagram-modal,
     #ag-sidebar-resizer,
     #write .md-fences > .code-tooltip {
         display: none !important;
